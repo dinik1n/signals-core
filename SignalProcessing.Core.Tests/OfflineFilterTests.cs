@@ -82,5 +82,13 @@ namespace SignalProcessing.Core.Tests
             OfflineFilter.Filter(data, 3);
             AssertSignal.Equal(new float[] { 1, 2, 3, 4, 5 }, data);
         }
+
+        [Fact]
+        public void Filter_RightFiltered()
+        {
+            float[] data = { 1, 2, 3 };
+            AssertSignal.Equal(new float[] { 1, 2, 3 }, OfflineFilter.Filter(data, 1));
+        }
     }
 }
+
